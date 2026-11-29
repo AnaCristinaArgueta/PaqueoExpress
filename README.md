@@ -20,4 +20,4 @@
 - Botón **Marcar ocupado** en los espacios libres: solicita la placa y registra la entrada en ese espacio.
 - Botón **Liberar espacio** en los espacios ocupados: no necesitas escribir la placa.
 - Al registrar una salida puedes elegir **Con pago** o **Sin pago**.
-- Los iconos se actualizaron con Lucide.
+
