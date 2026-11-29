@@ -1,10 +1,10 @@
 # ParqueoExpress
 
-##Intregantes 
-Josué Emanuel Ochoa Bonilla
-Ana Cristina Argueta
-Moises Rafael Campos
-Keyri Alexandra Guzmán valle
+## Intregantes 
+- Josué Emanuel Ochoa Bonilla
+- Ana Cristina Argueta
+- Moises Rafael Campos
+- Keyri Alexandra Guzmán valle
 
 ## Cómo ejecutar el proyecto
 
