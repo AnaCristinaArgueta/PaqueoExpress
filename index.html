@@ -1,0 +1,322 @@
+//intregantes
+Josué Emanuel Ochoa Bonilla
+Ana Cristina Argueta
+Moises Rafael Campos
+Keyri Alexandra Guzmán valle
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema inteligente de gestión de estacionamiento ParqueoExpress">
+  <title>ParqueoExpress | Gestión de estacionamiento</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ENCABEZADO -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon"><i data-lucide="car-front"></i></div>
+        <div>
+          <h1>ParqueoExpress</h1>
+          <p>Gestion inteligente de estacionamiento</p>
+        </div>
+      </div>
+
+      <div class="system-status">
+        <span class="status-dot"></span>
+        Sistema activo
+      </div>
+    </header>
+
+    <!-- PANEL PRINCIPAL -->
+    <main>
+
+      <section class="section-heading">
+        <div>
+          <h2>Panel de control</h2>
+          <p>Administra las entradas, salidas y espacios de estacionamiento.</p>
+        </div>
+      </section>
+
+      <!-- ESTADISTICAS -->
+      <section class="stats-grid">
+
+        <article class="stat-card">
+          <div class="stat-icon"><i data-lucide="car-front"></i></div>
+          <div class="stat-info">
+            <span>Vehículos presentes</span>
+            <strong id="vehiclesCount">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon"><i data-lucide="parking-square"></i></div>
+          <div class="stat-info">
+            <span>Total de espacios</span>
+            <strong id="totalSpaces">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon"><i data-lucide="circle-check"></i></div>
+          <div class="stat-info">
+            <span>Espacios libres</span>
+            <strong id="freeSpaces">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card">
+          <div class="stat-icon"><i data-lucide="circle-x"></i></div>
+          <div class="stat-info">
+            <span>Espacios ocupados</span>
+            <strong id="occupiedSpaces">0</strong>
+          </div>
+        </article>
+
+        <article class="stat-card revenue-card">
+          <div class="stat-icon"><i data-lucide="wallet"></i></div>
+          <div class="stat-info">
+            <span>Recaudación total</span>
+            <strong id="totalRevenue">$0.00</strong>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- REGISTRO DE ENTRADA Y SALIDA -->
+      <section class="operations-grid">
+
+        <!-- ENTRADA -->
+        <article class="panel operation-panel">
+          <div class="panel-header">
+            <div class="panel-icon entry-icon"><i data-lucide="log-in"></i></div>
+            <div>
+              <h3>Registrar entrada</h3>
+              <p>Ingreso de vehículos al parqueo</p>
+            </div>
+          </div>
+
+          <form id="entryForm">
+            <label for="entryPlate">Número de placa</label>
+            <input
+              type="text"
+              id="entryPlate"
+              placeholder="Ej. P123456"
+              maxlength="20"
+              autocomplete="off"
+              required
+            >
+
+            <p class="form-hint">
+              El sistema asignará automáticamente el primer espacio disponible.
+            </p>
+
+            <button type="submit" class="btn-primary">
+              Registrar entrada
+            </button>
+          </form>
+        </article>
+
+        <!-- SALIDA -->
+        <article class="panel operation-panel">
+          <div class="panel-header">
+            <div class="panel-icon exit-icon"><i data-lucide="log-out"></i></div>
+            <div>
+              <h3>Registrar salida</h3>
+              <p>Salida y cobro del vehículo</p>
+            </div>
+          </div>
+
+          <form id="exitForm">
+            <label for="exitPlate">Número de placa</label>
+            <input
+              type="text"
+              id="exitPlate"
+              placeholder="Ingrese la placa del vehículo"
+              maxlength="20"
+              autocomplete="off"
+              required
+            >
+
+            <label for="paymentOption">Tipo de salida</label>
+            <select id="paymentOption">
+              <option value="pagar">Con pago ($1.00)</option>
+              <option value="gratis">Sin pago ($0.00)</option>
+            </select>
+
+            <div class="fee-box" id="feeBox">
+              <span>Tarifa por salida</span>
+              <strong id="feeAmount">$1.00</strong>
+            </div>
+
+            <button type="submit" class="btn-danger" id="exitSubmitButton">
+              Registrar salida y cobrar
+            </button>
+          </form>
+        </article>
+
+      </section>
+
+      <!-- MAPA DE PARQUEOS -->
+      <section class="panel parking-panel">
+
+        <div class="panel-header section-panel-header">
+          <div>
+            <h3>Mapa de estacionamiento</h3>
+            <p>Selecciona un espacio ocupado para liberarlo o uno libre para marcarlo como ocupado.</p>
+          </div>
+        </div>
+
+        <div class="parking-toolbar">
+          <input
+            type="search"
+            id="parkingSearch"
+            placeholder="Buscar espacio o placa..."
+          >
+
+          <select id="parkingFilter">
+            <option value="todos">Todos los espacios</option>
+            <option value="libres">Espacios libres</option>
+            <option value="ocupados">Espacios ocupados</option>
+          </select>
+        </div>
+
+        <div class="parking-legend">
+          <span><i class="legend-dot free"></i> Disponible</span>
+          <span><i class="legend-dot occupied"></i> Ocupado</span>
+        </div>
+
+        <div id="parkingGrid" class="parking-grid"></div>
+
+      </section>
+
+      <!-- ADMINISTRACIoN DE ESPACIOS -->
+      <section class="panel management-panel">
+
+        <div class="panel-header section-panel-header">
+          <div>
+            <h3>Administración de parqueos</h3>
+            <p>Agrega, modifica o elimina espacios.</p>
+          </div>
+        </div>
+
+        <div class="space-management-layout">
+
+          <form id="spaceForm" class="space-form">
+
+            <h4 id="spaceFormTitle">Registrar parqueo</h4>
+
+            <label for="spaceCode">Codigo del espacio</label>
+
+            <input
+              type="text"
+              id="spaceCode"
+              placeholder="Ej. B01"
+              maxlength="10"
+              autocomplete="off"
+              required
+            >
+
+            <button type="submit" id="saveSpaceButton" class="btn-primary">
+              Guardar espacio
+            </button>
+
+            <button
+              type="button"
+              id="cancelEditButton"
+              class="btn-secondary hidden"
+            >
+              Cancelar edición
+            </button>
+
+          </form>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Espacio</th>
+                  <th>Estado</th>
+                  <th>Placa</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+
+              <tbody id="spacesTableBody"></tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- HISTORIAL -->
+      <section class="panel history-panel">
+
+        <div class="panel-header section-panel-header">
+          <div>
+            <h3>Historial de movimientos</h3>
+            <p>Registro de entradas y salidas de vehículos.</p>
+          </div>
+        </div>
+
+        <div class="history-toolbar">
+
+          <input
+            type="search"
+            id="historySearch"
+            placeholder="Buscar por placa o parqueo..."
+          >
+
+          <select id="historyFilter">
+            <option value="todos">Todos los movimientos</option>
+            <option value="entrada">Entradas</option>
+            <option value="salida">Salidas</option>
+          </select>
+
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha y hora</th>
+                <th>Movimiento</th>
+                <th>Placa</th>
+                <th>Espacio</th>
+                <th>Cobro</th>
+              </tr>
+            </thead>
+
+            <tbody id="historyTableBody"></tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- PIE DE PAGINA -->
+    <footer class="footer">
+      <div>
+        <strong>ParqueoExpress</strong>
+        <p>Sistema de gestión de estacionamiento</p>
+      </div>
+
+      <button id="resetButton" class="btn-secondary">
+        Restablecer demostración
+      </button>
+    </footer>
+
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script type="module" src="/src/main.ts"></script>
+
+</body>
+</html>

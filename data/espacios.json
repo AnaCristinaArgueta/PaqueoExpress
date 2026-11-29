@@ -1,0 +1,79 @@
+{
+  "espacios": [
+    {
+      "id": 1,
+      "codigo": "A01",
+      "ocupado": false,
+      "placa": null
+    },
+    {
+      "id": 2,
+      "codigo": "A02",
+      "ocupado": false,
+      "placa": null
+    },
+    {
+      "id": 3,
+      "codigo": "A03",
+      "ocupado": false,
+      "placa": null
+    },
+    {
+      "id": 4,
+      "codigo": "A04",
+      "ocupado": false,
+      "placa": null
+    },
+    {
+      "id": 5,
+      "codigo": "A05",
+      "ocupado": false,
+      "placa": null
+    },
+    {
+      "id": 6,
+      "codigo": "A06",
+      "ocupado": false,
+      "placa": null
+    },
+    {
+      "id": 7,
+      "codigo": "A07",
+      "ocupado": false,
+      "placa": null
+    },
+    {
+      "id": 8,
+      "codigo": "A08",
+      "ocupado": false,
+      "placa": null
+    },
+    {
+      "id": 9,
+      "codigo": "A09",
+      "ocupado": false,
+      "placa": null
+    },
+    {
+      "id": 10,
+      "codigo": "A10",
+      "ocupado": false,
+      "placa": null
+    },
+    {
+      "id": 11,
+      "codigo": "A11",
+      "ocupado": false,
+      "placa": null
+    },
+    {
+      "id": 12,
+      "codigo": "A12",
+      "ocupado": false,
+      "placa": null
+    }
+  ],
+  "estancias": [],
+  "movimientos": [],
+  "recaudacion": 0
+}
